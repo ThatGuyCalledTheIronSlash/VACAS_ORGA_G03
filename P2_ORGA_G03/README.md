@@ -57,10 +57,10 @@ Conforme a la variante asignada al **Grupo 03**, el proyecto integra dos subsist
     │   └── P2_G03.pdf              # Informe completo en PDF (entregable)
     ├── Proteus/                    # Simulación de la ALU
     │   └── P2_G03_ALU.pdsprj       # Proyecto único de Proteus 8 Professional
-    ├── PCB/                        # Diseño de placa de circuito impreso
-    │   ├── P2_G03_PCB_Contador.pdsprj  # Esquemático y layout 2 capas (Rev. 1.0)
-    │   └── Gerber/                 # Archivos Gerber y NC Drill
-    ├── Fotografias/                # Evidencia del montaje físico y simulaciones
+    │   ├── PCB/                        # Diseño de placa de circuito impreso
+    │       ├── P2_G03_PCB_Contador.pdsprj  # Esquemático y layout 2 capas (Rev. 1.0)
+    │       ├── capturas            # Capturas del esquematico
+    │       └── Gerber/                 # Archivos Gerber y NC Drill
     └── README.md                   # Este archivo
 ```
 
