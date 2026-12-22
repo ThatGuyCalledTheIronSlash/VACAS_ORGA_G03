@@ -36,7 +36,7 @@ Este repositorio contiene el diseño, la simulación, el montaje físico en prot
 Conforme a la variante asignada al **Grupo 03**, el proyecto integra dos subsistemas:
 
 1. **Sección A — Contador síncrono ascendente (0 a 9) en protoboard:** construido con flip-flops JK (**74LS73**), compuertas AND (**74LS08**), temporizador **NE555** en configuración astable a **0.5 Hz**, decodificador BCD (**74LS47**), display de 7 segmentos de ánodo común, pulsador de reinicio manual (`RESET`) y alarma visual/sonora (LED rojo y buzzer de 5 V conmutados mediante un transistor NPN **2N2222A**) activa únicamente en el estado límite **9**.
-2. **Sección B — Unidad Aritmético-Lógica (ALU) en Proteus:** recibe dos operandos de 4 bits (**A** y **B**, de 0 a 9), ejecuta **suma, resta y multiplicación**, incluye un bloque comparador (**74LS85**) con indicadores LED (`A>B`, `A=B`, `A<B`) y un selector **S** (`74LS157`) para alternar entre el resultado aritmético y el operando mayor en displays de 7 segmentos.
+2. **Sección B — Unidad Aritmético-Lógica (ALU) en Proteus:** recibe dos operandos de 4 bits (**A** y **B**, de 0 a 9), ejecuta **suma, resta y multiplicación**, incluye un bloque comparador (**74LS85**) con indicadores LED (`A>B`, `A=B`, `A<B`) y un selector **S** para alternar entre el resultado aritmético (`S=0`) y el mayor y menor de A y B (`S=1`, mediante `74LS157`) en displays de 7 segmentos.
 3. **Sección E — Diseño de PCB:** esquemático eléctrico completo, trazado de 2 capas con plano de tierra, vista 3D, lista de materiales (BOM) y archivos Gerber / NC Drill del contador síncrono.
 
 ## Características Principales
@@ -86,7 +86,7 @@ Variables de estado: `Q3 Q2 Q1 Q0` (`Q3` es el MSB y `Q0` el LSB). Flip-flops JK
 | **Resta (`A - B`)** | `-9 a +9` | Complemento a dos (`A + B' + 1`); magnitud `\|A - B\|` cuando `A < B` | 1 dígito + LED signo negativo |
 | **Multiplicación (`A × B`)** | `0 a 81` | Productos parciales (`74LS08`) sumados en cascada | 2 dígitos decimales |
 | **Comparador (`A vs B`)** | `A>B`, `A=B`, `A<B` | Comparador de magnitud de 4 bits (`74LS85`) | 3 LEDs indicadores |
-| **Selector `S`** | `S ∈ {0, 1}` | Multiplexores 2 a 1 (`74LS157`): `S=0` resultado, `S=1` mayor | Displays 7 segmentos vía BCD |
+| **Selector `S`** | `S ∈ {0, 1}` | `S=0`: compuertas OR (`74LS32`) e inversores (`74LS04`) encienden solo el display de la operación elegida. `S=1`: se apagan las operaciones y los multiplexores 2 a 1 (`74LS157`) muestran el mayor y el menor | Displays 7 segmentos vía BCD |
 
 ## Componentes y Presupuesto
 
@@ -128,7 +128,7 @@ El diseño de PCB contempla **36 componentes** (Rev. 1.0). El gasto real consoli
 
 1. Abrir `P2_ORGA_G03/Simulacion/Practica2_ALU_G3.pdsprj` con **Proteus 8 Professional**.
 2. Iniciar la simulación.
-3. Ingresar valores de **0 a 9** en las entradas **A** y **B** mediante los DIP switches, seleccionar la operación (suma, resta o multiplicación) y alternar el selector **S** (`S=0` resultado, `S=1` mayor), verificando los LEDs de comparación y de signo en la resta.
+3. Ingresar valores de **0 a 9** en las entradas **A** y **B** mediante los DIP switches, seleccionar la operación con `S1 S0` (`00` suma, `01` resta, `10` multiplicación) y alternar el selector **S** (`S=0` resultado, `S=1` mayor y menor), verificando los LEDs de comparación y de signo en la resta.
 
 ### 2. PCB y Esquemático del Contador
 
@@ -145,7 +145,7 @@ El diseño de PCB contempla **36 componentes** (Rev. 1.0). El gasto real consoli
 
 ## Documento Técnico
 
-El informe completo se encuentra en \[`P2_ORGA_G03/Documentacion/P2_G03.pdf`\] e incluye el diseño completo del contador (tablas de estados, excitación JK, mapas de Karnaugh y retorno desde estados 10–15), el cálculo del reloj NE555, la estructura de la ALU, los diagramas de Tinkercad/Proteus/PCB, el BOM, el presupuesto real (**Q 52.00**), las conclusiones, evidencias fotográficas y la bibliografía en normas IEEE.
+El informe completo se encuentra en [`P2_ORGA_G03/Documentacion/P2_G03.pdf`](Documentacion/P2_G03.pdf) e incluye el diseño completo del contador (tablas de estados, excitación JK, mapas de Karnaugh y retorno desde estados 10–15), el cálculo del reloj NE555, la estructura de la ALU, los diagramas de Tinkercad/Proteus/PCB, el BOM, el presupuesto real (**Q 52.00**), las conclusiones, evidencias fotográficas y la bibliografía en normas IEEE.
 
 ## Video de la Práctica
 
