@@ -151,7 +151,9 @@ El informe completo se encuentra en [`P2_ORGA_G03/Documentacion/P2_G03.pdf`](Doc
 
 El video demostrativo del contador en protoboard y la ALU en Proteus, con la participación de los 6 integrantes, se publicará aquí:
 
-**\[Pendiente: Agregar enlace del video en Google Drive / YouTube\]**
+(https://drive.google.com/drive/folders/1yxVJT_laDvLRbR95MzEcjnWg5WtQmlwK)
+
+
 
 ---
 
