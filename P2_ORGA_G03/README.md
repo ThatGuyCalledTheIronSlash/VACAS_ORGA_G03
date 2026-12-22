@@ -51,18 +51,18 @@ Conforme a la variante asignada al **Grupo 03**, el proyecto integra dos subsist
 ## Estructura del Repositorio
 
 ```text
-.
-├── P2_ORGA_G03/
-    ├── Documentacion/              # Documento técnico de la práctica
-    │   └── P2_G03.pdf              # Informe completo en PDF (entregable)
-    ├── Proteus/                    # Simulación de la ALU
-    │   └── P2_G03_ALU.pdsprj       # Proyecto único de Proteus 8 Professional
-    │   ├── PCB/                        # Diseño de placa de circuito impreso
-    │       ├── P2_G03_PCB_Contador.pdsprj  # Esquemático y layout 2 capas (Rev. 1.0)
-    │       ├── capturas            # Capturas del esquematico
-    │       └── Gerber/                 # Archivos Gerber y NC Drill
-    └── README.md                   # Este archivo
+P2_ORGA_G03/
+├── README.md
+├── Documentacion/          # Informe técnico (P2_G03.pdf)
+├── Tinkercad/              # Validación del contador en protoboard
+├── Simulacion/             # ALU en Proteus (Practica2_ALU_G3.pdsprj)
+└── Proteus/
+    └── PCB/                # Esquemático, layout, BOM, netlist
+        ├── gerber/         # Gerber y NC Drill
+        └── capturas/       # Capturas del esquemático, layout y 3D
 ```
+
+Cada carpeta tiene su propio `README.md`: [Documentacion](Documentacion/README.md), [Tinkercad](Tinkercad/README.md), [Simulacion](Simulacion/README.md), [Proteus](Proteus/README.md), [PCB](Proteus/PCB/README.md), [gerber](Proteus/PCB/gerber/README.md), [capturas](Proteus/PCB/capturas/README.md).
 
 ## Ecuaciones del Contador Síncrono Ascendente (0–9)
 
@@ -126,15 +126,15 @@ El diseño de PCB contempla **36 componentes** (Rev. 1.0). El gasto real consoli
 
 ### 1. Simulación de la ALU en Proteus
 
-1. Abrir `P2_ORGA_G03/Proteus/P2_G03_ALU.pdsprj` con **Proteus 8 Professional**.
+1. Abrir `P2_ORGA_G03/Simulacion/Practica2_ALU_G3.pdsprj` con **Proteus 8 Professional**.
 2. Iniciar la simulación.
 3. Ingresar valores de **0 a 9** en las entradas **A** y **B** mediante los DIP switches, seleccionar la operación (suma, resta o multiplicación) y alternar el selector **S** (`S=0` resultado, `S=1` mayor), verificando los LEDs de comparación y de signo en la resta.
 
 ### 2. PCB y Esquemático del Contador
 
-1. Abrir `P2_ORGA_G03/PCB/P2_G03_PCB_Contador.pdsprj` en **Proteus 8 Professional**.
+1. Abrir `P2_ORGA_G03/Proteus/PCB/P2_G03_PCB_Contador.pdsprj` en **Proteus 8 Professional**.
 2. Revisar el esquemático, el layout de 2 capas con plano de tierra y la vista 3D.
-3. Los archivos de fabricación se encuentran en la subcarpeta `Gerber/`.
+3. Los archivos de fabricación se encuentran en la subcarpeta `gerber/`.
 
 ### 3. Montaje físico (Protoboard)
 
