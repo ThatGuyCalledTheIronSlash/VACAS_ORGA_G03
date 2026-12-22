@@ -125,11 +125,6 @@ El curso avanza de los **circuitos combinacionales** (la salida depende solo de 
 3. Consultar el informe técnico en PDF dentro de la carpeta de documentación.
 4. Abrir los archivos `.pdsprj` con **Proteus 8 Professional**.
 
-## Documentos Técnicos
-
-* [Informe de la Práctica 1](P1_ORGA_G03/documentacion/P1_G03.pdf)
-* [Informe de la Práctica 2](P2_ORGA_G03/Documentacion/P2_G03.pdf)
-
 ## Videos de las Prácticas
 
 Los videos explicativos, con la participación de los 6 integrantes:
